@@ -1,15 +1,9 @@
-import { asset } from '../data/content'
-import { Heading, Reveal, tilt, untilt } from '../components/ui'
+import { Heading, Reveal } from '../components/ui'
 export default function About() {
   return (
     <section id="about" className="section">
       <Heading n="01" label="About me">Beyond Code. <em>Into Creativity.</em></Heading>
       <div className="about">
-        <Reveal x={-60} y={0}>
-          <figure className="about-photo tilt" onPointerMove={tilt} onPointerLeave={untilt}>
-            <img src={asset('images/affan.webp')} alt="Portrait of Md Affan Anwar" loading="lazy" width="1022" height="823" />
-          </figure>
-        </Reveal>
         <Reveal className="prose" each>
           <p className="big">I am Md Affan Anwar, a Creative Developer Trainee who enjoys turning ideas into websites, banners and designs.</p>
           <p>I learn by building real things and keep improving with every project.</p>
