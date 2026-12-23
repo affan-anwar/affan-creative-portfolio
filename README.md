@@ -1,6 +1,6 @@
 # Md Affan Anwar: Portfolio
 
-React, Vite, Three.js (React Three Fiber), GSAP ScrollTrigger, Framer Motion, Lucide.
+React, Vite, Three.js (React Three Fiber), GSAP ScrollTrigger, Framer Motion (preloader and transitions), Lucide.
 
 ## Run locally (Node 20.19+ or 22+)
     npm install
@@ -9,19 +9,12 @@ React, Vite, Three.js (React Three Fiber), GSAP ScrollTrigger, Framer Motion, Lu
     npm run preview
 
 ## Deploy on GitHub Pages
-1. Create a new public GitHub repository, for example `portfolio`.
-2. In this folder:
+    npm run deploy     # builds and publishes dist/ to the gh-pages branch
 
-       git init
-       git add .
-       git commit -m "Portfolio"
-       git branch -M main
-       git remote add origin https://github.com/affan-anwar/portfolio.git
-       git push -u origin main
+Pages source in repository settings: Deploy from a branch, gh-pages.
 
-3. Repository Settings > Pages > Source: **GitHub Actions**.
-4. Open the Actions tab and wait for the green tick (re-run it if it started before step 3).
-5. Live URL: https://affan-anwar.github.io/portfolio/
+## Contact form
+Messages are sent through Formspree (`formspree` in `src/data/content.js`).
 
 ## Add your own work
 Put files in `public/creatives/` or `public/videos/`, then list them in `src/data/content.js`

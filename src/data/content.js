@@ -7,23 +7,22 @@ export const profile = {
   tel: '+918292864221',
   linkedin: 'https://www.linkedin.com/in/mdaffananwar',
   github: 'https://github.com/affan-anwar',
+  formspree: 'https://formspree.io/f/xzegkgwg',
 }
+
+// Computers open Gmail in a new tab. Phones open the mail app, which handles this better.
+const onPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+export const mailHref = onPhone ? `mailto:${profile.email}` : `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`
+export const mailProps = onPhone ? {} : { target: '_blank', rel: 'noreferrer' }
 
 export const nav = [['About', 'about'], ['Skills', 'skills'], ['Design', 'creative'], ['Banners', 'banners'], ['Motion', 'motion'], ['Projects', 'projects'], ['Contact', 'contact']]
 
+// [badge text, skill name]
 export const skills = [
-  ['Languages', ['JavaScript (ES6+)', 'Python', 'SQL']],
-  ['Frontend', ['HTML5', 'CSS3', 'React.js', 'Redux Toolkit', 'Tailwind CSS', 'Bootstrap', 'Vite', 'Responsive Design']],
-  ['Backend and integrations', ['Django', 'REST APIs', 'Razorpay', 'Twilio Verify', 'OpenAI API', 'Open-Meteo API', 'Formspree']],
-  ['Databases', ['SQL', 'PostgreSQL', 'Database Management', 'Data Modeling']],
-  ['Data analytics', ['Microsoft Excel', 'Advanced Excel', 'Pivot Tables', 'Power BI', 'Tableau', 'Dashboard Development', 'Data Cleaning', 'Data Visualization', 'Exploratory Data Analysis (EDA)', 'Statistical Analysis', 'Data Interpretation', 'Data Reporting', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn']],
-  ['Data engineering', ['ETL / ELT', 'Data Warehousing', 'Data Pipelines', 'Data Transformation', 'Data Integration', 'Apache Spark', 'PySpark', 'Apache Airflow', 'Hadoop', 'Databricks']],
-  ['Cloud and DevOps', ['AWS', 'Azure', 'Linux', 'CI/CD']],
-  ['AI and LLMs', ['Large Language Models (LLMs)', 'Retrieval-Augmented Generation (RAG)', 'Vector Databases', 'Prompt Engineering', 'LangChain', 'ChatGPT', 'Claude', 'Gemini', 'GitHub Copilot']],
-  ['Tools and testing', ['Git', 'GitHub', 'VS Code', 'Render', 'Vitest']],
-  ['Design and advertising', ['Figma', 'Photopea', 'Bonzai Reach Media', 'HTML5 Banners', 'GSAP']],
-  ['Methodologies', ['SDLC', 'Agile Model', 'Waterfall Model']],
-  ['Strengths', ['Problem Solving', 'Analytical Thinking']],
+  ['JS', 'JavaScript ES6+'], ['HTML', 'HTML5'], ['CSS', 'CSS3'], ['React', 'React.js'], ['Redux', 'Redux Toolkit'],
+  ['TW', 'Tailwind CSS'], ['BS', 'Bootstrap'], ['Vite', 'Vite'], ['RWD', 'Responsive Design'],
+  ['Git', 'Git'], ['GH', 'GitHub'], ['VS', 'VS Code'], ['RD', 'Render'], ['VT', 'Vitest'],
+  ['PP', 'Photopea'], ['AD', 'HTML5 Banners'], ['GSAP', 'GSAP'],
 ]
 
 export const creatives = [
@@ -75,13 +74,4 @@ export const projects = [
     problem: 'A reference design has many different section layouts on one page.', solution: 'Each section is built as its own block with shared colours and buttons.',
     tech: ['HTML5', 'CSS3'],
     live: asset('work/grace/index.html') },
-]
-
-export const journey = [
-  ['Front-end development', 'Building interfaces with HTML5, CSS3, JavaScript and React.'],
-  ['Practical projects', 'Turning ideas into working apps: WorkMate, SkyCast, DineFlow and TripNest.'],
-  ['Photopea exploration', 'Practising layers, composition and image editing.'],
-  ['Bonzai Reach Media', 'Learning the advertising flow from creating to analysing.'],
-  ['Creative design practice', 'Exploring layout, type, colour and motion.'],
-  ['Continuous improvement', 'Learning new tools through real practice.'],
 ]

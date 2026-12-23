@@ -27,14 +27,14 @@ export default function Hero({ ready }) {
     <section id="top" className="hero" ref={root}>
       <Safe><Suspense fallback={null}><Scene /></Suspense></Safe>
       <div className="hero-copy">
-        <p className="eyebrow hero-fade">Creative Developer Trainee | Software Developer | Frontend Developer | Full Stack Developer | Data Engineer | Data Analytics</p>
+        <p className="eyebrow hero-fade">Creative Developer Trainee</p>
         <h1>
           <span className="line"><span>Transforming</span></span>
           <span className="line"><span>Ideas Into</span></span>
           <span className="line"><span><em>Digital</em></span></span>
           <span className="line"><span><em>Experiences.</em></span></span>
         </h1>
-        <p className="lead hero-fade">I combine creativity, technology and thoughtful design to build engaging digital experiences that make an impact.</p>
+        <p className="lead hero-fade">I build clean, engaging digital experiences with creativity and code.</p>
         <div className="actions hero-fade">
           <a className="btn solid" href="#projects" onClick={(e) => go(e, 'projects')}>Explore my work <ArrowUpRight size={18} /></a>
           <a className="btn" href="#contact" onClick={(e) => go(e, 'contact')}>Let's connect</a>

@@ -1,22 +1,34 @@
-import { motion } from 'framer-motion'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+gsap.registerPlugin(ScrollTrigger)
+
+export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function go(e, id) {
   e.preventDefault()
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+  document.getElementById(id)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' })
 }
 
-export function Reveal({ children, delay = 0, className, as = 'div' }) {
-  const M = motion[as]
-  return (
-    <M className={className} initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</M>
-  )
+// GSAP scroll animation: the element (or each of its children) rises in when it scrolls into view.
+export function Reveal({ children, className, delay = 0, each = false, x = 0, y = 46 }) {
+  const ref = useRef()
+  useLayoutEffect(() => {
+    if (calm()) return
+    const ctx = gsap.context(() => {
+      gsap.from(each ? ref.current.children : ref.current, {
+        autoAlpha: 0, x, y, delay, duration: 0.9, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: ref.current, start: 'top 90%', once: true },
+      })
+    })
+    return () => ctx.revert()
+  }, [delay, each, x, y])
+  return <div ref={ref} className={className}>{children}</div>
 }
 
 export function Heading({ n, label, children, note }) {
   return (
-    <Reveal className="heading">
+    <Reveal className="heading" each>
       <p className="eyebrow">{n} / {label}</p>
       <h2>{children}</h2>
       {note && <p className="lead">{note}</p>}

@@ -49,12 +49,11 @@ const Flow = ({ title, steps }) => (
 export default function Banners() {
   return (
     <section id="banners" className="section alt">
-      <Heading n="04" label="HTML5 banners and advertising" note="Two animated banner sets, each in five standard ad sizes, built with HTML, CSS, JavaScript and GSAP timelines. Pick a size to play it.">
+      <Heading n="04" label="HTML5 banners and advertising" note="Animated banners in five ad sizes, built with HTML, CSS, JavaScript and GSAP.">
         Design. Animate. <em>Engage.</em>
       </Heading>
-      <div className="banner-grid">{campaigns.map((c) => <Campaign key={c.folder} {...c} />)}</div>
+      <div className="banner-grid">{campaigns.map((c, i) => <Reveal key={c.folder} delay={i * 0.15}><Campaign {...c} /></Reveal>)}</div>
       <Flow title="Creative process" steps={['Concept', 'Design', 'Animation', 'Development', 'Preview']} />
-      <Flow title="Bonzai Reach Media · currently learning" steps={['Create', 'Design', 'Publish', 'Track', 'Analyse']} />
     </section>
   )
 }

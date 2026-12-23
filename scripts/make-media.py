@@ -21,7 +21,7 @@ const P=%s;const s=document.getElementById('s');
 const e=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),4);
 const tx=(txt,x,y,sz,k,d=0,c='#f4f1ea',f='Fr')=>`<div style="left:${x}px;top:${y}px;font:500 ${sz}px ${f};color:${c};white-space:nowrap;opacity:${e((k-d)*2)};transform:translateY(${(1-e((k-d)*1.6))*50}px)">${txt}</div>`;
 window.seek=t=>{let h='';
- if(t<3){const k=t; h=tx('MD AFFAN ANWAR',150,260,100,k)+tx('SOFTWARE DEVELOPER',155,400,28,k,.5,'#4fd6a0','Mr')+`<div style="left:155px;top:460px;height:2px;width:${e(k/2)*970}px;background:#4fd6a0"></div>`}
+ if(t<3){const k=t; h=tx('MD AFFAN ANWAR',150,260,100,k)+tx('CREATIVE DEVELOPER TRAINEE',155,400,28,k,.5,'#4fd6a0','Mr')+`<div style="left:155px;top:460px;height:2px;width:${e(k/2)*970}px;background:#4fd6a0"></div>`}
  else if(t<11){const i=Math.floor((t-3)/2),k=(t-3)%%2,p=P[i];
   h=`<img src="${p[2]}" style="left:470px;top:110px;width:760px;border-radius:16px;transform:perspective(1400px) rotateY(${-24+14*e(k/2)}deg) scale(${1+k*.04});opacity:${e(k*2.5)}">`+tx('0'+(i+1),80,200,30,k,0,'#4fd6a0','Mr')+tx(p[0],80,260,66,k,.1)+tx(p[1],82,370,24,k,.25,'#a9afac','Mr')+`<div style="left:0;top:0;height:720px;width:1280px;background:#4fd6a0;transform:translateX(${k<.45?e(k*2.2)*101:101}%%)"></div>`}
  else{const k=t-11; h=tx("Let's create",250,230,120,k)+tx('something extraordinary.',250,375,70,k,.35,'#4fd6a0')}
