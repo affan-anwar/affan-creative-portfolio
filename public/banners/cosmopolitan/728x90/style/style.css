@@ -1,0 +1,54 @@
+body {
+    margin: 0px;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    display: block;
+    overflow: hidden;
+    width: 728px;
+    height: 90px;
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    opacity: 0;
+}
+
+#banner {
+    position: absolute;
+    display: block;
+    width: 728px;
+    height: 90px;
+    background-color: #71bb25;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+#bannerStroke {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 99;
+    width: 728px;
+    height: 90px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    border: rgb(0, 0, 0) 1px solid;
+    cursor: pointer;
+}
+
+img {
+    position: absolute;
+    opacity: 0;
+}
+
+.photo { left: 148px; top: 0px; width: 335px; height: 90px; }
+#copy1 { left: 497px; top: 10px; width: 217px; height: 17px; }
+#copy2 { left: 544px; top: 36px; width: 122px; height: 23px; }
+#copy3 { left: 482px; top: 66px; width: 246px; height: 24px; }
+#copy4 { left: 12px; top: 5px; width: 124px; height: 81px; }
+#copy5 { left: 8px; top: 12px; width: 134px; height: 68px; }
