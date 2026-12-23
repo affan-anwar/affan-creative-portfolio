@@ -1,0 +1,64 @@
+body {
+    margin: 0px;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    display: block;
+    overflow: hidden;
+    width: 300px;
+    height: 600px;
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    opacity: 0;
+}
+
+#banner {
+    position: absolute;
+    display: block;
+    width: 300px;
+    height: 600px;
+    background-color: #ffffff;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+#bannerStroke {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 99;
+    width: 300px;
+    height: 600px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    border: rgb(0, 0, 0) 1px solid;
+    cursor: pointer;
+}
+
+.img {
+    position: absolute;
+    width: 300px;
+    height: 600px;
+    left: 0px;
+    top: 0px;
+    opacity: 0;
+}
+
+.copy {
+    position: absolute;
+    width: 300px;
+    height: 600px;
+    left: 0px;
+    top: 0px;
+    opacity: 0;
+}
+
+#logo {
+    opacity: 1;
+}
