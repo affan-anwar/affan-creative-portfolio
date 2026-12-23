@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Preloader from './components/Preloader'
 import Nav from './components/Nav'
+import Backdrop from './components/Backdrop'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import Skills from './sections/Skills'
@@ -26,6 +27,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AnimatePresence>{loading && <Preloader key="pre" />}</AnimatePresence>
       <a className="skip" href="#about">Skip to content</a>
+      <Backdrop />
       <Nav />
       <main>
         <Hero ready={!loading} />

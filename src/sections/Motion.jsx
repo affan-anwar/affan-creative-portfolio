@@ -5,7 +5,7 @@ export default function Motion() {
     <section id="motion" className="section">
       <Heading n="05" label="Video and motion">Bringing Ideas <em>to Motion.</em></Heading>
       <Reveal className="reel">
-        <video controls muted playsInline loop preload="none" poster={asset('videos/poster.webp')}>
+        <video controls playsInline loop preload="none" poster={asset('videos/poster.webp')}>
           <source src={asset('videos/showreel.mp4')} type="video/mp4" />
         </video>
         <p><strong>Project showreel</strong> <span className="tag">AI-assisted concept</span></p>
